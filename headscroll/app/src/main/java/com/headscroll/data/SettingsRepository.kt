@@ -52,6 +52,7 @@ class SettingsRepository(context: Context) {
         val ONBOARDING_DONE = booleanPreferencesKey("onboarding_done")
         val ACCESSIBILITY_CONSENT = booleanPreferencesKey("accessibility_consent")
         val PREMIUM_CACHE = booleanPreferencesKey("premium_cache")
+        val DEBUG_PREMIUM = booleanPreferencesKey("debug_premium")
         val USAGE_DAY = stringPreferencesKey("usage_day")
         val USAGE_MS = longPreferencesKey("usage_ms")
     }
@@ -120,6 +121,11 @@ class SettingsRepository(context: Context) {
     val cachedPremium: Flow<Boolean> = store.data.map { it[Keys.PREMIUM_CACHE] ?: false }
 
     suspend fun setCachedPremium(value: Boolean) = store.edit { it[Keys.PREMIUM_CACHE] = value }
+
+    /** Premium simulé pour tester sans Google Play. Lu uniquement dans les builds debug (voir BillingRepository). */
+    val debugPremium: Flow<Boolean> = store.data.map { it[Keys.DEBUG_PREMIUM] ?: false }.distinctUntilChanged()
+
+    suspend fun setDebugPremium(value: Boolean) = store.edit { it[Keys.DEBUG_PREMIUM] = value }
 
     val usage: Flow<UsageState?> = store.data.map { p ->
         val day = p[Keys.USAGE_DAY]?.let { runCatching { LocalDate.parse(it) }.getOrNull() } ?: return@map null

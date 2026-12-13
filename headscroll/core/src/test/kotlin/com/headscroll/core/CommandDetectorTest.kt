@@ -177,7 +177,7 @@ class CommandDetectorTest {
     @Test
     fun `commande desactivee ignoree et inversion haut bas`() {
         val settings = UserSettings(invertVertical = true, enabledCommands = Command.entries.toSet() - Command.PLAY_PAUSE)
-        val sim = Sim(config = settings.detectorConfig(TrackingMode.HEAD, isPremium = false))
+        val sim = Sim(config = settings.detectorConfig(TrackingMode.HEAD))
         sim.neutral().down(300).neutral(700).left(300).neutral(700)
         assertEquals(listOf(Command.PREVIOUS_VIDEO), sim.commands)
     }

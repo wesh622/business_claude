@@ -62,6 +62,16 @@ class GestureDispatcher(private val service: AccessibilityService) {
                 val path = Path().apply { moveTo(plan.at.x, plan.at.y) }
                 dispatch(GestureDescription.StrokeDescription(path, 0, plan.durationMs))
             }
+            is GesturePlan.DoubleTap -> {
+                releaseHoldNow()
+                val first = GestureDescription.StrokeDescription(Path().apply { moveTo(plan.at.x, plan.at.y) }, 0, plan.tapMs)
+                val second = GestureDescription.StrokeDescription(
+                    Path().apply { moveTo(plan.at.x, plan.at.y) },
+                    plan.tapMs + plan.gapMs,
+                    plan.tapMs,
+                )
+                dispatchStrokes(listOf(first, second))
+            }
             is GesturePlan.Hold -> beginHold(plan.at)
         }
     }
@@ -129,8 +139,14 @@ class GestureDispatcher(private val service: AccessibilityService) {
         stroke: GestureDescription.StrokeDescription,
         onCompleted: () -> Unit = {},
         onCancelled: () -> Unit = {},
+    ) = dispatchStrokes(listOf(stroke), onCompleted, onCancelled)
+
+    private fun dispatchStrokes(
+        strokes: List<GestureDescription.StrokeDescription>,
+        onCompleted: () -> Unit = {},
+        onCancelled: () -> Unit = {},
     ) {
-        val gesture = GestureDescription.Builder().addStroke(stroke).build()
+        val gesture = GestureDescription.Builder().apply { strokes.forEach { addStroke(it) } }.build()
         val accepted = service.dispatchGesture(
             gesture,
             object : AccessibilityService.GestureResultCallback() {

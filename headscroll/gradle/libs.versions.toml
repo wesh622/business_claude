@@ -1,5 +1,5 @@
 [versions]
-agp = "8.9.1"
+agp = "8.13.2"
 kotlin = "2.1.20"
 coreKtx = "1.15.0"
 lifecycle = "2.8.7"
@@ -8,8 +8,8 @@ composeBom = "2024.12.01"
 navigationCompose = "2.8.5"
 camerax = "1.4.1"
 mlkitFace = "16.1.7"
-mediapipe = "0.10.20"
-billing = "7.1.1"
+mediapipe = "0.10.33"
+billing = "8.3.0"
 datastore = "1.1.1"
 coroutines = "1.9.0"
 

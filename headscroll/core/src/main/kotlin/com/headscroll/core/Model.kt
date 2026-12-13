@@ -24,7 +24,19 @@ enum class Command(
     PREVIOUS_VIDEO(false),
     PLAY_PAUSE(false),
     FAST_FORWARD(true),
+
+    /** Double tap au centre : « J'aime » sur TikTok, Reels et Shorts. */
+    LIKE(false),
 }
+
+val Command.labelFr: String
+    get() = when (this) {
+        Command.NEXT_VIDEO -> "Vidéo suivante"
+        Command.PREVIOUS_VIDEO -> "Vidéo précédente"
+        Command.PLAY_PAUSE -> "Pause / lecture"
+        Command.FAST_FORWARD -> "Accélérer ×2 (maintenu)"
+        Command.LIKE -> "J'aime (double tap)"
+    }
 
 enum class TrackingMode { HEAD, GAZE }
 

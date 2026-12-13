@@ -182,8 +182,8 @@ class TrackingService : LifecycleService() {
                     mode = mode,
                     headCalibration = pref.calibrations.head ?: Calibration.DEFAULT_HEAD,
                     gazeCalibration = pref.calibrations.gaze ?: Calibration.DEFAULT_GAZE,
-                    headConfig = pref.settings.detectorConfig(TrackingMode.HEAD, isPremium),
-                    gazeConfig = pref.settings.detectorConfig(TrackingMode.GAZE, isPremium),
+                    headConfig = pref.settings.detectorConfig(TrackingMode.HEAD),
+                    gazeConfig = pref.settings.detectorConfig(TrackingMode.GAZE),
                 )
                 Desired(
                     cameraOn = compatible && !env.paused && env.screenOn && !env.inAppCameraInUse && !limitReached,

@@ -6,3 +6,10 @@
 # Annotations utilisées par MediaPipe (AutoValue)
 -dontwarn javax.annotation.**
 -dontwarn com.google.auto.value.**
+
+# Release : supprime les journaux de débogage (aucune info interne dans logcat).
+-assumenosideeffects class android.util.Log {
+    public static int v(...);
+    public static int d(...);
+    public static int i(...);
+}

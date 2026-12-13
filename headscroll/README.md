@@ -9,6 +9,8 @@ Application Android pour naviguer dans TikTok, YouTube Shorts et Instagram Reels
 | Tête à droite (maintenue) | Accélérer ×2 | Appui long sur la moitié droite, tant que la tête reste tournée |
 | Tête à gauche | Pause / lecture | Tap au centre |
 
+Ce sont les gestes par défaut : dans **Réglages → Mes gestes**, chaque mouvement peut déclencher n'importe quelle action (vidéo suivante/précédente, pause, accélérer, **J'aime** par double tap, ou rien), avec trois préréglages. C'est gratuit, et le mapping s'applique aussi au mode Yeux.
+
 ## État du projet
 
 | Étape (§12) | État |
@@ -19,22 +21,22 @@ Application Android pour naviguer dans TikTok, YouTube Shorts et Instagram Reels
 | 4. `CommandDetector` + calibration → MVP gratuit | ✅ écrit, **logique testée** (38 tests) |
 | 5. Réglages, optimisation batterie | ✅ écrit |
 | 6. Mode regard MediaPipe | ✅ écrit |
-| 7. Play Billing, écran Premium | ✅ écrit |
-| 8. Confidentialité, divulgation, Play Store | ✅ textes et formulaires prêts (`docs/`) |
+| 7. Play Billing, écran Premium | ✅ Billing 8, simulation Premium en debug |
+| 8. Confidentialité, divulgation, Play Store | ✅ release conforme, guide [`docs/release.md`](docs/release.md) |
 
-**Ce qui a été vérifié :** le module `core` (toute la logique de détection, calibration, maths du regard, gestes, statut Premium) compile et ses 38 tests passent, dont :
-- pas de double déclenchement, cooldown, zone morte, hystérésis, durée minimale ;
-- **0 faux déclenchement sur 5 minutes** de visionnage simulé (dérive + bruit réalistes, avec le vrai filtre de lissage) ;
-- **latence < 300 ms** entre le début du mouvement et la commande, lissage compris.
+**Ce qui a été vérifié :**
+- le module `core` (détection, calibration, maths du regard, gestes, mapping, statut Premium) : 40 tests passent, dont **0 faux déclenchement sur 5 minutes** de visionnage simulé et une **latence < 300 ms** ;
+- l'app compile (debug et release R8) et **fonctionne sur téléphone en mode tête** ;
+- la release respecte les exigences Google Play actuelles : API 36, bibliothèques natives alignées sur 16 Ko, Billing 8, aucune permission réseau (voir [`docs/release.md`](docs/release.md)).
 
-**Ce qui n'a pas encore été vérifié :** le module `app` n'a **pas encore été compilé** (l'environnement de développement n'avait pas accès au SDK Android). Il faut l'ouvrir dans Android Studio, corriger les éventuelles erreurs de compilation, puis suivre [`docs/test-plan.md`](docs/test-plan.md) sur un vrai téléphone.
+**Reste à tester sur appareil :** le mode Yeux (utiliser « Simuler Premium » dans un build debug), le double tap « J'aime », et les achats réels via la piste de test interne ([`docs/release.md`](docs/release.md) §3–4).
 
 ## Démarrer
 
 1. Android Studio récent, JDK 17.
 2. Ouvrir le dossier `headscroll/`. Android Studio crée `local.properties` (chemin du SDK).
 3. Lancer sur un téléphone (Android 8+). Le premier build télécharge le modèle MediaPipe (`face_landmarker.task`, ≈ 3,6 Mo) dans `app/src/main/assets/` (tâche `downloadFaceModel`).
-4. Mettre à jour les dépendances : les versions de `gradle/libs.versions.toml` sont volontairement des versions stables éprouvées ; utiliser l'assistant de mise à jour d'Android Studio et passer `compileSdk`/`targetSdk` à la dernière API stable.
+4. Publier : suivre [`docs/release.md`](docs/release.md) (signature, Play Console, produits Premium, déclarations).
 
 Tests de la logique (sans SDK Android, quelques secondes) :
 
@@ -75,6 +77,7 @@ app/
 - **Repli automatique regard → tête** si plus de 50 % des images sont non fiables sur 2 s ; nouvel essai du regard après 30 s.
 - **Batterie** : 480×360, 15 i/s max (10 en mode économie), caméra coupée hors apps compatibles, écran éteint ou en pause.
 - **Limite quotidienne gratuite** : codée, désactivée (`FeatureFlags.FREE_DAILY_LIMIT_ENABLED = false`).
+- **Sécurité** : seule l'activité de lancement est exportée ; services non exportés ; `PendingIntent` immuables ; aucune permission réseau ; pas de sauvegarde cloud ; signature des achats vérifiable (clé de licence) ; secrets de signature hors du dépôt (`keystore.properties`, `*.jks` ignorés) ; journaux de débogage retirés en release.
 
 ## Configuration Play Console
 
@@ -91,7 +94,8 @@ app/
 
 1. **Instagram : un tap coupe le son**, il ne met pas en pause (c'est l'appui long qui met en pause). Le cahier des charges impose un tap générique ; à décider : accepter, ou ajouter un profil de geste par app dans `compatible_apps.json`.
 2. **YouTube entier est « compatible »**, pas seulement Shorts : sans lire le contenu de l'écran (ce qu'on s'interdit pour la conformité), on ne peut pas distinguer Shorts d'une vidéo classique. L'utilisateur peut mettre en pause via la notification.
-3. **« Vitesse d'accélération » (Premium)** : non réalisable de façon générique — l'appui long donne la vitesse choisie par chaque app (×2). Remplacé par « gestes personnalisés » + réglage de la durée minimale du mouvement. À valider.
-4. **Versions des bibliothèques** : stables mais pas les toutes dernières (voir « Démarrer » point 4). Play Billing 7.1.1 : Google impose régulièrement une version minimale ; passer à la 8.x demandera d'adapter `queryProductDetails` (nouveau type de résultat) dans `BillingRepository`.
-5. **Adresse de contact** à renseigner dans `LegalTexts.kt` et `docs/privacy-policy.md`.
+3. **« Vitesse d'accélération » (Premium)** : impossible de façon générique, parce que l'appui long donne la vitesse choisie par chaque app (×2). Premium = mode Yeux + réglage fin ; les gestes personnalisés sont gratuits.
+4. **Play Billing** : version 8.3.0, valable jusqu'en août 2027. Google impose ensuite une version minimale plus récente.
+5. **Adresse de contact** à renseigner dans `LegalTexts.kt` et `docs/privacy-policy.md` (obligatoire avant publication).
+6. **J'aime (double tap)** : sur TikTok et Reels, un double tap ajoute un « J'aime » mais ne l'enlève jamais. Sur YouTube Shorts, le comportement dépend de la version de l'app.
 6. **Textes en français uniquement** (dans le code Compose) ; à extraire dans `strings.xml` pour traduire.

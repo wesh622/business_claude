@@ -131,6 +131,8 @@ class SupportTest {
         val hold = assertIs<GesturePlan.Hold>(GestureGeometry.planFor(Command.FAST_FORWARD, 1080, 2400))
         assertTrue(hold.at.x > 540, "moitié droite")
         assertIs<GesturePlan.Tap>(GestureGeometry.planFor(Command.PLAY_PAUSE, 1080, 2400))
+        val like = assertIs<GesturePlan.DoubleTap>(GestureGeometry.planFor(Command.LIKE, 1080, 2400))
+        assertTrue(like.gapMs in 40..250, "assez rapproché pour un double tap")
     }
 
     @Test
@@ -156,13 +158,33 @@ class SupportTest {
     }
 
     @Test
-    fun `reglages - regard reserve au premium et gestes personnalises`() {
+    fun `reglages - regard reserve au premium, gestes personnalises pour tous`() {
         val s = UserSettings(mode = TrackingMode.GAZE, customMapping = mapOf(Direction.UP to Command.PLAY_PAUSE))
         assertEquals(TrackingMode.HEAD, s.effectiveMode(isPremium = false))
         assertEquals(TrackingMode.GAZE, s.effectiveMode(isPremium = true))
-        assertEquals(DetectorConfig.DEFAULT_MAPPING, s.mapping(isPremium = false))
-        assertEquals(mapOf(Direction.UP to Command.PLAY_PAUSE), s.mapping(isPremium = true))
+        assertEquals(mapOf(Direction.UP to Command.PLAY_PAUSE), s.mapping())
+        assertEquals(DetectorConfig.DEFAULT_MAPPING, UserSettings().mapping())
         assertEquals(10, s.copy(batterySaver = true).effectiveFps)
+    }
+
+    @Test
+    fun `reglages - changer l action d une direction`() {
+        val inverted = UserSettings(invertVertical = true)
+        val s = inverted.withMapping(Direction.LEFT, Command.LIKE)
+        assertEquals(Command.NEXT_VIDEO, s.mapping()[Direction.UP], "part du mapping actuel (inversé)")
+        assertEquals(Command.LIKE, s.mapping()[Direction.LEFT])
+        val none = s.withMapping(Direction.RIGHT, null)
+        assertFalse(Direction.RIGHT in none.mapping())
+        assertEquals(MappingPresets.STANDARD, none.withPreset(MappingPresets.STANDARD).mapping())
+    }
+
+    @Test
+    fun `codecs - mapping vide et valeurs inconnues`() {
+        assertEquals(emptyMap(), Codecs.decodeMapping(Codecs.encodeMapping(emptyMap())))
+        assertEquals(null, Codecs.decodeMapping(null))
+        assertEquals(mapOf(Direction.UP to Command.LIKE), Codecs.decodeMapping("UP:LIKE,DOWN:TELEPORT"))
+        val m = MappingPresets.SCROLL_AND_LIKE
+        assertEquals(m, Codecs.decodeMapping(Codecs.encodeMapping(m)))
     }
 
     @Test

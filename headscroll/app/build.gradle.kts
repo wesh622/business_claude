@@ -1,4 +1,5 @@
 import java.net.URI
+import java.util.Properties
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
@@ -7,14 +8,20 @@ plugins {
     alias(libs.plugins.kotlin.compose)
 }
 
+// Signature release : lue depuis keystore.properties (jamais versionné, voir .gitignore et docs/release.md).
+val keystoreProps = Properties().apply {
+    val f = rootProject.file("keystore.properties")
+    if (f.exists()) f.inputStream().use { load(it) }
+}
+
 android {
     namespace = "com.headscroll"
-    compileSdk = 35
+    compileSdk = 36
 
     defaultConfig {
         applicationId = "com.headscroll"
         minSdk = 26
-        targetSdk = 35
+        targetSdk = 36
         versionCode = 1
         versionName = "1.0.0"
 
@@ -24,8 +31,26 @@ android {
         buildConfigField("String", "PLAY_LICENSE_KEY", "\"$licenseKey\"")
     }
 
+    packaging {
+        // Bibliothèques natives non compressées et alignées sur 16 Ko (exigence Google Play, Android 15+).
+        jniLibs.useLegacyPackaging = false
+    }
+
+    signingConfigs {
+        if (keystoreProps.getProperty("storeFile") != null) {
+            create("release") {
+                storeFile = rootProject.file(keystoreProps.getProperty("storeFile"))
+                storePassword = keystoreProps.getProperty("storePassword")
+                keyAlias = keystoreProps.getProperty("keyAlias")
+                keyPassword = keystoreProps.getProperty("keyPassword")
+            }
+        }
+    }
+
     buildTypes {
         release {
+            signingConfig = signingConfigs.findByName("release")
+            isDebuggable = false
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")

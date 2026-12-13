@@ -20,7 +20,7 @@ Les résultats de la calibration (quelques angles et ratios numériques, pas d'i
 
 ## 3. Service d'accessibilité
 
-Le service d'accessibilité sert uniquement à simuler des gestes (glisser, toucher, appui long) et à connaître l'application ouverte. HeadScroll ne lit pas le contenu de l'écran et ne collecte aucune donnée par ce biais.
+Le service d'accessibilité sert uniquement à simuler des gestes (glisser, toucher, double toucher, appui long) et à connaître l'application ouverte. HeadScroll ne lit pas le contenu de l'écran et ne collecte aucune donnée par ce biais.
 
 ## 4. Achats
 
@@ -28,7 +28,7 @@ Les achats (abonnement Premium, achat à vie) sont gérés par Google Play. Head
 
 ## 5. Statistiques et publicité
 
-HeadScroll ne contient ni publicité, ni outil d'analyse d'audience, ni traceur.
+HeadScroll ne contient ni publicité, ni outil d'analyse d'audience, ni traceur. L'application **ne demande pas l'autorisation d'accéder à Internet** : techniquement, elle ne peut rien envoyer.
 
 ## 6. Enfants
 

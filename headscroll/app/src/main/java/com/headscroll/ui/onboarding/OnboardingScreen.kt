@@ -42,7 +42,25 @@ import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
 import com.headscroll.accessibility.AccessibilityBridge
 import com.headscroll.appContainer
+import com.headscroll.core.MappingPresets
+import com.headscroll.core.TrackingMode
+import com.headscroll.ui.common.GestureList
+import com.headscroll.ui.common.GradientButton
+import com.headscroll.ui.common.ScreenBackground
+import com.headscroll.ui.common.SectionCard
 import com.headscroll.ui.common.rememberResumeKey
+import com.headscroll.ui.theme.HsBrushes
+import com.headscroll.ui.theme.HsColors
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.Shield
+import androidx.compose.material.icons.rounded.SwipeVertical
+import androidx.compose.material3.Icon
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import com.headscroll.ui.privacy.LegalTexts
 import kotlinx.coroutines.launch
 
@@ -64,13 +82,19 @@ fun OnboardingScreen(onFinished: () -> Unit, accessibilityOnly: Boolean = false)
     var index by rememberSaveable { mutableIntStateOf(0) }
     val next: () -> Unit = { if (index < pages.lastIndex) index++ else onFinished() }
 
+    ScreenBackground {
     Column(
         Modifier
             .fillMaxSize()
             .safeDrawingPadding()
             .padding(24.dp),
     ) {
-        LinearProgressIndicator(progress = { (index + 1f) / pages.size }, modifier = Modifier.fillMaxWidth())
+        LinearProgressIndicator(
+            progress = { (index + 1f) / pages.size },
+            modifier = Modifier.fillMaxWidth(),
+            color = HsColors.Violet,
+            trackColor = MaterialTheme.colorScheme.surfaceVariant,
+        )
         Spacer(Modifier.height(24.dp))
         Column(
             Modifier
@@ -86,33 +110,42 @@ fun OnboardingScreen(onFinished: () -> Unit, accessibilityOnly: Boolean = false)
             }
         }
     }
+    }
 }
 
 @Composable
 private fun WelcomePage(next: () -> Unit) {
-    Text("Bienvenue dans HeadScroll", style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold)
-    Text("Faites défiler TikTok, YouTube Shorts et Instagram Reels sans toucher l'écran, avec de simples mouvements de tête.")
-    Card {
-        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            CommandRow("Tête vers le bas", "Vidéo suivante")
-            CommandRow("Tête vers le haut", "Vidéo précédente")
-            CommandRow("Tête à droite (maintenue)", "Accélérer ×2")
-            CommandRow("Tête à gauche", "Pause / lecture")
-        }
+    Box(
+        Modifier
+            .size(88.dp)
+            .clip(CircleShape)
+            .background(HsBrushes.BrandWide),
+        contentAlignment = Alignment.Center,
+    ) {
+        Icon(Icons.Rounded.SwipeVertical, contentDescription = null, tint = Color.White, modifier = Modifier.size(46.dp))
     }
+    Text("Vos vidéos,\nsans les mains", style = MaterialTheme.typography.displaySmall)
     Text(
-        "Tout est traité sur votre téléphone : aucune image ne quitte l'appareil.",
-        style = MaterialTheme.typography.bodyMedium,
+        "Faites défiler TikTok, YouTube Shorts et Instagram Reels avec de simples mouvements de tête.",
+        style = MaterialTheme.typography.bodyLarge,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
     )
-    Button(onClick = next, modifier = Modifier.fillMaxWidth()) { Text("Commencer") }
-}
-
-@Composable
-private fun CommandRow(move: String, action: String) {
-    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-        Text(move, fontWeight = FontWeight.SemiBold)
-        Text(action)
+    SectionCard {
+        GestureList(MappingPresets.STANDARD, TrackingMode.HEAD)
+        Text(
+            "Chaque geste se personnalise ensuite dans les réglages.",
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
     }
+    Row(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
+        Icon(Icons.Rounded.Shield, contentDescription = null, tint = HsColors.Mint, modifier = Modifier.size(20.dp))
+        Text(
+            "Tout est traité sur votre téléphone : aucune image ne quitte l'appareil.",
+            style = MaterialTheme.typography.bodyMedium,
+        )
+    }
+    GradientButton("Commencer", onClick = next)
 }
 
 @Composable

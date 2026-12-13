@@ -2,7 +2,7 @@
 <resources>
     <string name="app_name">HeadScroll</string>
     <string name="accessibility_service_label">HeadScroll – contrôle sans les mains</string>
-    <string name="accessibility_service_description">HeadScroll utilise ce service uniquement pour (1) savoir si TikTok, YouTube ou Instagram est ouvert, afin d\'allumer la caméra seulement dans ces applications, et (2) simuler des gestes (glisser, toucher, appui long) quand vous bougez la tête ou les yeux. HeadScroll ne lit pas le contenu de votre écran, ne collecte aucune donnée personnelle et n\'envoie rien hors de votre téléphone.</string>
+    <string name="accessibility_service_description">HeadScroll utilise ce service uniquement pour (1) savoir si TikTok, YouTube ou Instagram est ouvert, afin d\'allumer la caméra seulement dans ces applications, et (2) simuler des gestes (glisser, toucher, double toucher, appui long) quand vous bougez la tête ou les yeux. HeadScroll ne lit pas le contenu de votre écran, ne collecte aucune donnée personnelle et n\'envoie rien hors de votre téléphone.</string>
 
     <string name="notification_channel_name">Suivi de la tête actif</string>
     <string name="notification_channel_description">Indique que HeadScroll utilise la caméra frontale.</string>

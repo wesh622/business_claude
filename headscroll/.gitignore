@@ -7,3 +7,8 @@ local.properties
 captures/
 .kotlin/
 app/src/main/assets/face_landmarker.task
+
+# Secrets de signature : ne jamais versionner
+keystore.properties
+*.jks
+*.keystore

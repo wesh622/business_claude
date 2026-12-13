@@ -15,7 +15,7 @@ object LegalTexts {
 HeadScroll utilise l'API des services d'accessibilité d'Android (AccessibilityService).
 
 Pourquoi ?
-• Pour simuler des gestes à votre place : glisser vers le haut ou le bas, toucher l'écran, appui long. C'est ce qui permet de passer à la vidéo suivante en bougeant la tête.
+• Pour simuler des gestes à votre place : glisser vers le haut ou le bas, toucher ou toucher deux fois l'écran, appui long. C'est ce qui permet de passer à la vidéo suivante en bougeant la tête.
 • Pour savoir quelle application est ouverte, afin d'allumer la caméra uniquement dans TikTok, YouTube ou Instagram, et de l'éteindre partout ailleurs.
 
 Ce que HeadScroll ne fait pas :
@@ -40,13 +40,13 @@ La caméra n'est active que lorsque HeadScroll est activé ET qu'une application
 Les résultats de la calibration (quelques angles et ratios numériques, pas d'image) et vos réglages sont enregistrés uniquement sur votre téléphone. Ils sont supprimés si vous désinstallez l'application ou effacez ses données.
 
 3. Service d'accessibilité
-Le service d'accessibilité sert uniquement à simuler des gestes (glisser, toucher, appui long) et à connaître l'application ouverte. HeadScroll ne lit pas le contenu de l'écran et ne collecte aucune donnée par ce biais.
+Le service d'accessibilité sert uniquement à simuler des gestes (glisser, toucher, double toucher, appui long) et à connaître l'application ouverte. HeadScroll ne lit pas le contenu de l'écran et ne collecte aucune donnée par ce biais.
 
 4. Achats
 Les achats (abonnement Premium, achat à vie) sont gérés par Google Play. HeadScroll ne reçoit pas vos informations de paiement ; il reçoit seulement de Google Play la confirmation de l'achat, conservée sur votre téléphone.
 
 5. Statistiques et publicité
-HeadScroll ne contient ni publicité, ni outil d'analyse d'audience, ni traceur.
+HeadScroll ne contient ni publicité, ni outil d'analyse d'audience, ni traceur. L'application ne demande même pas l'autorisation d'accéder à Internet : techniquement, elle ne peut rien envoyer.
 
 6. Enfants
 HeadScroll ne collecte aucune donnée, y compris concernant les enfants.

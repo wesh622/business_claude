@@ -67,6 +67,9 @@ sealed interface GesturePlan {
     data class Swipe(val from: Point2, val to: Point2, val durationMs: Long) : GesturePlan
     data class Tap(val at: Point2, val durationMs: Long) : GesturePlan
 
+    /** Deux taps rapprochés au même endroit (« J'aime »). */
+    data class DoubleTap(val at: Point2, val tapMs: Long, val gapMs: Long) : GesturePlan
+
     /** Appui maintenu jusqu'à relâchement explicite. */
     data class Hold(val at: Point2) : GesturePlan
 }
@@ -86,6 +89,7 @@ object GestureGeometry {
             Command.PREVIOUS_VIDEO -> GesturePlan.Swipe(Point2(centerX, h * 0.30f), Point2(centerX, h * 0.75f), 200)
             Command.PLAY_PAUSE -> GesturePlan.Tap(Point2(w * 0.5f, h * 0.45f), 40)
             Command.FAST_FORWARD -> GesturePlan.Hold(Point2(w * 0.78f, h * 0.5f))
+            Command.LIKE -> GesturePlan.DoubleTap(Point2(w * 0.5f, h * 0.45f), tapMs = 40, gapMs = 90)
         }
     }
 }

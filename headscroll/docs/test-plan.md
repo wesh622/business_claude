@@ -22,6 +22,13 @@ Pour **TikTok**, **YouTube Shorts** et **Instagram Reels** :
 | Tête à droite maintenue | ×2 tant que tenue | ☐ | ☐ | ☐ |
 | Tête à gauche | Pause / lecture | ☐ | ☐ | ☐ (voir limite Instagram dans le README) |
 
+## 1 bis. Gestes personnalisés
+
+- [ ] Réglages → Mes gestes : mettre « Tête à gauche » sur « J'aime » et vérifier dans TikTok/Reels qu'un cœur apparaît.
+- [ ] Mettre une direction sur « Aucune action » : ce mouvement ne fait plus rien.
+- [ ] Préréglage « Inversé » : tête en haut = vidéo suivante.
+- [ ] L'accueil affiche bien le mapping choisi ; il reste après redémarrage de l'app.
+
 ## 2. Fiabilité
 
 - [ ] Moins d'1 faux déclenchement par 5 min de visionnage normal (chronométrer 3 × 5 min, compter).
@@ -48,6 +55,8 @@ Prérequis : app publiée en test interne, compte de test ajouté dans *Configur
 - [ ] Hors ligne : un utilisateur Premium garde le Premium (cache) jusqu'à la prochaine vérification réussie.
 
 ## 5. Mode regard (Premium)
+
+Sans achat : build debug → écran Premium → « Simuler Premium » (en bas), puis accueil → mode Yeux → calibrer.
 
 - [ ] Calibration regard complète, puis 4 commandes avec la tête immobile.
 - [ ] Avec des lunettes / en faible lumière : si le regard devient peu fiable, message « repli sur la tête » et la tête fonctionne.

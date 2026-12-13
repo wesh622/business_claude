@@ -18,6 +18,7 @@ import com.android.billingclient.api.QueryPurchasesParams
 import com.android.billingclient.api.acknowledgePurchase
 import com.android.billingclient.api.queryProductDetails
 import com.android.billingclient.api.queryPurchasesAsync
+import com.headscroll.BuildConfig
 import com.headscroll.core.Entitlements
 import com.headscroll.core.PremiumSource
 import com.headscroll.core.PremiumStatus
@@ -29,7 +30,10 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 
@@ -45,6 +49,17 @@ data class PremiumOffers(
 
 enum class PremiumProduct { MONTHLY, LIFETIME }
 
+enum class BillingProblem {
+    /** Google Play absent, compte non connecté ou service indisponible. */
+    PLAY_UNAVAILABLE,
+
+    /**
+     * Google Play répond mais ne connaît pas les produits : app non installée depuis le Play Store
+     * (build Android Studio), produits pas encore créés/activés dans la Play Console, ou compte non testeur.
+     */
+    PRODUCTS_NOT_FOUND,
+}
+
 /**
  * Google Play Billing : produits, achat, restauration et expiration (§7).
  * Pas de backend en v1 : la vérification passe par [PurchaseVerifier].
@@ -59,10 +74,28 @@ class BillingRepository(
     private val client: BillingClient = BillingClient.newBuilder(context.applicationContext)
         .setListener(this)
         .enablePendingPurchases(PendingPurchasesParams.newBuilder().enableOneTimeProducts().build())
+        .enableAutoServiceReconnection()
         .build()
 
-    private val _status = MutableStateFlow(PremiumStatus.FREE)
-    val status: StateFlow<PremiumStatus> = _status.asStateFlow()
+    /** Statut issu de Google Play (seule source de vérité en release). */
+    private val playStatus = MutableStateFlow(PremiumStatus.FREE)
+
+    /**
+     * Statut Premium utilisé par l'app. Dans les builds debug uniquement, un interrupteur permet de
+     * simuler Premium sans Google Play (l'app installée par Android Studio ne peut pas acheter).
+     * En release, BuildConfig.DEBUG est une constante fausse : la branche est supprimée par R8.
+     */
+    val status: StateFlow<PremiumStatus> = if (BuildConfig.DEBUG) {
+        combine(playStatus, settings.debugPremium) { play, simulated ->
+            if (simulated && !play.isPremium) PremiumStatus(true, PremiumSource.NONE, hasPendingPurchase = false) else play
+        }.stateIn(scope, SharingStarted.Eagerly, PremiumStatus.FREE)
+    } else {
+        playStatus.asStateFlow()
+    }
+
+    /** Problème de connexion à Google Play, à expliquer à l'utilisateur (null = aucun). */
+    private val _billingProblem = MutableStateFlow<BillingProblem?>(null)
+    val billingProblem: StateFlow<BillingProblem?> = _billingProblem.asStateFlow()
 
     private val _offers = MutableStateFlow<PremiumOffers?>(null)
     val offers: StateFlow<PremiumOffers?> = _offers.asStateFlow()
@@ -76,7 +109,7 @@ class BillingRepository(
         scope.launch {
             // Statut connu hors ligne en attendant la réponse de Google Play.
             if (settings.cachedPremium.first()) {
-                _status.value = PremiumStatus(isPremium = true, source = PremiumSource.NONE, hasPendingPurchase = false)
+                playStatus.value = PremiumStatus(isPremium = true, source = PremiumSource.NONE, hasPendingPurchase = false)
             }
             connect()
         }
@@ -88,13 +121,15 @@ class BillingRepository(
             override fun onBillingSetupFinished(result: BillingResult) {
                 if (result.responseCode == BillingClient.BillingResponseCode.OK) {
                     _connected.value = true
+                    _billingProblem.value = null
                     retryDelayMs = 1_000L
                     scope.launch {
                         refreshOffers()
                         refreshPurchases()
                     }
                 } else {
-                    Log.w(TAG, "Billing indisponible : ${result.debugMessage}")
+                    Log.w(TAG, "Billing indisponible : ${result.responseCode}")
+                    _billingProblem.value = BillingProblem.PLAY_UNAVAILABLE
                 }
             }
 
@@ -129,6 +164,7 @@ class BillingRepository(
         val chosen = trialOffer ?: offersList.firstOrNull { it.offerId == null } ?: offersList.firstOrNull()
         val recurringPrice = chosen?.pricingPhases?.pricingPhaseList?.lastOrNull()?.formattedPrice
 
+        _billingProblem.value = if (subs == null && lifetime == null) BillingProblem.PRODUCTS_NOT_FOUND else null
         _offers.value = PremiumOffers(
             monthly = subs,
             monthlyOfferToken = chosen?.offerToken,
@@ -194,7 +230,7 @@ class BillingRepository(
             }
         }
         val status = Entitlements.resolve(verified.map { it.toRecord() })
-        _status.value = status
+        playStatus.value = status
         settings.setCachedPremium(status.isPremium)
     }
 

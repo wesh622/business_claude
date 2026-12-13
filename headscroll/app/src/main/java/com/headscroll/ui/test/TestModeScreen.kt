@@ -39,7 +39,7 @@ import com.headscroll.detection.head.MlKitHeadTracker
 import com.headscroll.ui.common.FrontCameraAnalysis
 import com.headscroll.ui.common.PositionDot
 import com.headscroll.ui.common.ScreenScaffold
-import com.headscroll.ui.settings.labelFr
+import com.headscroll.core.labelFr
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -74,8 +74,8 @@ class TestModeViewModel(app: Application) : AndroidViewModel(app) {
                     mode = mode,
                     headCalibration = cal.head ?: Calibration.DEFAULT_HEAD,
                     gazeCalibration = cal.gaze ?: Calibration.DEFAULT_GAZE,
-                    headConfig = s.detectorConfig(TrackingMode.HEAD, premium.isPremium),
-                    gazeConfig = s.detectorConfig(TrackingMode.GAZE, premium.isPremium),
+                    headConfig = s.detectorConfig(TrackingMode.HEAD),
+                    gazeConfig = s.detectorConfig(TrackingMode.GAZE),
                 )
             }.collect { config ->
                 pipeline.configure(config, android.os.SystemClock.elapsedRealtime())
@@ -177,6 +177,7 @@ private fun GestureTestButtons(onTest: (Command) -> Unit) {
             OutlinedButton(onClick = { onTest(Command.PLAY_PAUSE) }, modifier = Modifier.weight(1f)) { Text("Pause") }
             OutlinedButton(onClick = { onTest(Command.FAST_FORWARD) }, modifier = Modifier.weight(1f)) { Text("Accélérer 3 s") }
         }
+        OutlinedButton(onClick = { onTest(Command.LIKE) }, modifier = Modifier.fillMaxWidth()) { Text("J'aime (double tap)") }
     }
 }
 
