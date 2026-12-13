@@ -1,3 +1,4 @@
+import java.net.URI
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
@@ -89,7 +90,7 @@ val downloadFaceModel by tasks.registering {
     onlyIf { !faceModel.exists() }
     doLast {
         faceModel.parentFile.mkdirs()
-        java.net.URI(faceModelUrl).toURL().openStream().use { input ->
+        URI(faceModelUrl).toURL().openStream().use { input ->
             faceModel.outputStream().use { input.copyTo(it) }
         }
     }
