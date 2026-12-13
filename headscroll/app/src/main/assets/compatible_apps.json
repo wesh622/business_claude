@@ -1,0 +1,14 @@
+{
+  "_comment": "Applications dans lesquelles HeadScroll réagit. Pour en ajouter une, ajouter une entrée (nom du package Android + libellé).",
+  "apps": [
+    { "package": "com.zhiliaoapp.musically", "label": "TikTok" },
+    { "package": "com.ss.android.ugc.trill", "label": "TikTok" },
+    { "package": "com.google.android.youtube", "label": "YouTube Shorts" },
+    { "package": "com.instagram.android", "label": "Instagram Reels" }
+  ],
+  "_comment_transient": "Fenêtres passagères qui ne doivent pas couper la caméra (volet de notifications, etc.). Les claviers sont ajoutés automatiquement.",
+  "transientPackages": [
+    "com.android.systemui",
+    "android"
+  ]
+}
