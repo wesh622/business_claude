@@ -31,6 +31,17 @@ android {
         buildConfigField("String", "PLAY_LICENSE_KEY", "\"$licenseKey\"")
     }
 
+    // APK par architecture pour la distribution directe (hors Play Store). Sans effet sur le .aab :
+    // Google Play découpe lui-même le bundle par appareil.
+    splits {
+        abi {
+            isEnable = true
+            reset()
+            include("arm64-v8a", "armeabi-v7a")
+            isUniversalApk = false
+        }
+    }
+
     packaging {
         // Bibliothèques natives non compressées et alignées sur 16 Ko (exigence Google Play, Android 15+).
         jniLibs.useLegacyPackaging = false
