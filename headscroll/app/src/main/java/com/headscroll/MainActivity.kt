@@ -88,7 +88,7 @@ private fun AppNavigation() {
                     nav.popBackStack()
                 }
             }
-            CalibrationScreen(mode = mode, onDone = finish, onBack = if (firstRun) finish else ({ nav.popBackStack() }))
+            CalibrationScreen(mode = mode, onDone = finish, onBack = if (firstRun) finish else ({ nav.popBackStack(); Unit }))
         }
         composable(Routes.HOME) {
             HomeScreen(

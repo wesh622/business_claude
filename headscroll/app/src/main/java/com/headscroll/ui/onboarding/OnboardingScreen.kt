@@ -62,7 +62,7 @@ fun OnboardingScreen(onFinished: () -> Unit, accessibilityOnly: Boolean = false)
         }
     }
     var index by rememberSaveable { mutableIntStateOf(0) }
-    val next = { if (index < pages.lastIndex) index++ else onFinished() }
+    val next: () -> Unit = { if (index < pages.lastIndex) index++ else onFinished() }
 
     Column(
         Modifier
