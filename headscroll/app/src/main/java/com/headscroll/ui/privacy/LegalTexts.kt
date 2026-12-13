@@ -2,10 +2,11 @@ package com.headscroll.ui.privacy
 
 /**
  * Textes légaux affichés dans l'app. Même contenu que docs/privacy-policy.md (lien de la fiche Play Store).
- * À relire par un juriste avant publication ; renseigner l'adresse de contact.
+ * Version en ligne : https://wesh622.github.io/business_claude/privacy.html
  */
 object LegalTexts {
-    const val CONTACT_EMAIL = "contact@example.com" // TODO avant publication : adresse de contact réelle
+    /** Contact public. Quand l'adresse dédiée existera : l'ajouter ici, dans docs/privacy-policy.md et sur gh-pages. */
+    const val CONTACT = "https://github.com/wesh622/business_claude/issues"
 
     /**
      * Divulgation « bien visible » exigée par Google Play avant l'activation du service d'accessibilité.
@@ -52,6 +53,6 @@ HeadScroll ne contient ni publicité, ni outil d'analyse d'audience, ni traceur.
 HeadScroll ne collecte aucune donnée, y compris concernant les enfants.
 
 7. Vos droits
-Aucune donnée personnelle n'étant collectée sur nos serveurs, il n'y a rien à consulter, rectifier ou supprimer chez nous. Pour toute question : $CONTACT_EMAIL.
+Aucune donnée personnelle n'étant collectée sur nos serveurs, il n'y a rien à consulter, rectifier ou supprimer chez nous. Pour toute question : $CONTACT (ou l'adresse email indiquée sur la fiche Google Play).
 """.trim()
 }

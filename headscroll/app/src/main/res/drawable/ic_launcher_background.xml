@@ -1,4 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Même dégradé que l'icône Play Store (docs/store/icon-512.png). -->
 <shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
-    <solid android:color="#FF7C5CFF" />
+    <gradient
+        android:angle="315"
+        android:endColor="#FFFF5CA8"
+        android:startColor="#FF7C5CFF"
+        android:type="linear" />
 </shape>

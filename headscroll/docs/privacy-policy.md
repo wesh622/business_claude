@@ -2,9 +2,8 @@
 
 *Dernière mise à jour : décembre 2026*
 
-> Version publique à héberger (GitHub Pages, Notion, site perso…) et à indiquer dans la fiche Play Store.
+> En ligne : https://wesh622.github.io/business_claude/privacy.html (branche `gh-pages`).
 > Même contenu que l'écran « Confidentialité » de l'app (`LegalTexts.PRIVACY_POLICY`).
-> **À faire avant publication :** remplacer l'adresse de contact et faire relire par un juriste.
 
 ## 1. Caméra et données du visage
 
@@ -36,4 +35,4 @@ HeadScroll ne collecte aucune donnée, y compris concernant les enfants.
 
 ## 7. Vos droits
 
-Aucune donnée personnelle n'étant collectée sur nos serveurs, il n'y a rien à consulter, rectifier ou supprimer chez nous. Pour toute question : contact@example.com.
+Aucune donnée personnelle n'étant collectée sur nos serveurs, il n'y a rien à consulter, rectifier ou supprimer chez nous. Pour toute question : https://github.com/wesh622/business_claude/issues (ou l'adresse email indiquée sur la fiche Google Play).

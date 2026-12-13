@@ -6,6 +6,8 @@ En attendant, les builds **debug** ont un interrupteur « Simuler Premium » en 
 
 ## 1. Clé de signature (une seule fois, à ne jamais perdre)
 
+> ✅ Déjà générée le 13/12/2026 : `headscroll-upload.jks` + `keystore.properties` (ignorés par git), avec une copie de sauvegarde dans `~/HeadScroll-release/`. Les commandes ci-dessous ne servent qu'à la recréer.
+
 ```bash
 cd headscroll
 keytool -genkeypair -v -keystore headscroll-upload.jks -alias upload \
@@ -71,7 +73,7 @@ L'app vérifie alors la signature RSA de chaque achat, ce qui rejette les faux a
 
 ## 5. Contenu de l'application (obligatoire avant la production)
 
-- **Politique de confidentialité** : héberger `docs/privacy-policy.md` (GitHub Pages, par exemple) et coller l'URL. Remplacer d'abord l'adresse de contact, ici **et** dans `LegalTexts.kt`.
+- **Politique de confidentialité** : https://wesh622.github.io/business_claude/privacy.html (branche `gh-pages`). Fiche Play Store prête dans [`store/listing.md`](store/listing.md).
 - **Accessibilité**, **Services de premier plan** (type `camera`) et **Sécurité des données** : textes prêts dans [`play-console-accessibility.md`](play-console-accessibility.md).
 - **Classification du contenu** : questionnaire, sans violence ni contenu généré par d'autres utilisateurs, donc PEGI 3.
 - **Public cible** : 13 ans et plus. Les apps vidéo visées ne s'adressent pas aux enfants, ce qui évite les règles « Familles ».
